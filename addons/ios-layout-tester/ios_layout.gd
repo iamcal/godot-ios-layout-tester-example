@@ -103,7 +103,7 @@ const PRESETS = [
 var content_scale = 1
 
 func _ready() -> void:
-	get_viewport().size_changed.connect(on_resize)	
+	get_viewport().size_changed.connect(on_resize)
 
 	%OptionButton.clear()
 	for i in PRESETS.size():
