@@ -15,13 +15,17 @@ var big_island = false
 var orientation = ScreenOrientation.PORTRAIT
 
 # 
+# https://www.ios-resolution.com/
+#
 # https://useyourloaf.com/blog/iphone-17-screen-sizes/
 # https://useyourloaf.com/blog/iphone-15-screen-sizes/
 # https://useyourloaf.com/blog/iphone-16-screen-sizes/
 # https://useyourloaf.com/blog/iphone-14-screen-sizes/
 # https://useyourloaf.com/blog/iphone-13-screen-sizes/
-#
 # https://useyourloaf.com/blog/ipad-2024-screen-sizes/
+# 
+# https://www.behance.net/gallery/153642485/Dynamic-Island-Reference-Dimensions?locale=en_US
+# https://phonesized.com/notch/
 #
 # safe zone order is:
 #	portrait top
@@ -30,40 +34,64 @@ var orientation = ScreenOrientation.PORTRAIT
 #	landscape bottom
 #
 
+const IDX_NAME = 0
+const IDX_WIDTH = 1
+const IDX_HEIGHT = 2
+const IDX_SCALE = 3
+const IDX_DYNAMIC_ISLAND = 4
+const IDX_NOTCH = 5
+const IDX_SAFE_PORTRAIT_TOP = 6
+const IDX_SAFE_PORTRAIT_BTM = 7
+const IDX_SAFE_LANDSCAPE_TOP = 8
+const IDX_SAFE_LANDSCAPE_BTM = 9
+const IDX_NOTCH_W = 10
+const IDX_NOTCH_H = 11
+
 const PRESETS = [
-	# label 				width,	height,	scaling,	dynamic_island	safe zones			notch size
+	# label 				width,	height,	scaling,	dynamic_island	notch		safe zones			notch size
 
-	['iPhone 17 Pro Max',	440,	956,	3,			true,			62, 34, 20, 20,		0, 0],
-	['iPhone 17 Pro',		402,	874,	3,			true,			62, 34, 20, 20,		0, 0],
-	['iPhone 17',			402,	874,	3,			true,			62, 34, 20, 20,		0, 0],
+	['iPhone 17 Pro Max',	440,	956,	3,			true,			false,		62, 34, 20, 20,		0, 0],
+	['iPhone 17 Pro',		402,	874,	3,			true,			false,		62, 34, 20, 20,		0, 0],
+	['iPhone 17',			402,	874,	3,			true,			false,		62, 34, 20, 20,		0, 0],
 
-	['iPhone Air',			420,	912,	3,			true,			68, 34, 20, 29,		0, 0],
+	['iPhone Air',			420,	912,	3,			true,			false,		68, 34, 20, 29,		0, 0],
 
-	['iPhone 16 Pro Max', 	440,	956,	3,			true,			62, 34, 0, 21,		0, 0],
-	['iPhone 16 Pro',		402,	874,	3,			true,			62, 34, 0, 21,		0, 0],
-	['iPhone 16 Plus',		430,	932,	3,			true,			59, 34, 0, 21,		0, 0],
-	['iPhone 16',			393,	852,	3,			true,			59, 34, 0, 21,		0, 0],
+	['iPhone 16 Pro Max', 	440,	956,	3,			true,			false,		62, 34, 0, 21,		0, 0],
+	['iPhone 16 Pro',		402,	874,	3,			true,			false,		62, 34, 0, 21,		0, 0],
+	['iPhone 16 Plus',		430,	932,	3,			true,			false,		59, 34, 0, 21,		0, 0],
+	['iPhone 16',			393,	852,	3,			true,			false,		59, 34, 0, 21,		0, 0],
 
-	['iPhone 15 Pro Max',	430,	932,	3,			true,			59, 34, 0, 21,		0, 0],
-	['iPhone 15 Pro',		393,	852,	3,			true,			59, 34, 0, 21,		0, 0],
-	['iPhone 15 Plus',		430,	932,	3,			true,			59, 34, 0, 21,		0, 0],
-	['iPhone 15',			393,	852,	3,			true,			59, 34, 0, 21,		0, 0],
+	['iPhone 15 Pro Max',	430,	932,	3,			true,			false,		59, 34, 0, 21,		0, 0],
+	['iPhone 15 Pro',		393,	852,	3,			true,			false,		59, 34, 0, 21,		0, 0],
+	['iPhone 15 Plus',		430,	932,	3,			true,			false,		59, 34, 0, 21,		0, 0],
+	['iPhone 15',			393,	852,	3,			true,			false,		59, 34, 0, 21,		0, 0],
 
-	['iPhone 14 Pro Max',	430,	932,	3,			true,			59, 34, 0, 21,		0, 0],
-	['iPhone 14 Pro',		393,	852,	3,			true,			59, 34, 0, 21,		0, 0],
-	['iPhone 14 Plus',		428,	926,	3,			false,			47, 34, 0, 21,		0, 0],
-	['iPhone 14',			390,	844,	3,			false,			47, 34, 0, 21,		0, 0],
+	['iPhone 14 Pro Max',	430,	932,	3,			true,			false,		59, 34, 0, 21,		0, 0],
+	['iPhone 14 Pro',		393,	852,	3,			true,			false,		59, 34, 0, 21,		0, 0],
+	['iPhone 14 Plus',		428,	926,	3,			false,			true,		47, 34, 0, 21,		500, 104], # notch size is a guess
+	['iPhone 14',			390,	844,	3,			false,			true,		47, 34, 0, 21,		500, 104], # notch size is a guess
 
-	['iPhone SE (3rd)',		375,	667,	2,			false,			47, 34, 0, 21,		500, 104],  # safe zones and notch sizes are a guess
+	['iPhone SE (3rd)',		375,	667,	2,			false,			true,		47, 34, 0, 21,		332, 69],  # safe zones and notch sizes are a guess
 
-	['iPhone 13 Pro Max',	428,	926,	3,			false,			47, 34, 0, 21,		496, 103],
-	['iPhone 13 Pro',		390,	844,	3,			false,			47, 34, 0, 21,		500, 104],
-	['iPhone 13 Mini',		375,	812,	3,			false,			50, 34, 0, 21,		500, 104], # notch size is a guess
-	['iPhone 13',			390,	844,	3,			false,			47, 34, 0, 21,		506, 108],
+	['iPhone 13 Pro Max',	428,	926,	3,			false,			true,		47, 34, 0, 21,		496, 103],
+	['iPhone 13 Pro',		390,	844,	3,			false,			true,		47, 34, 0, 21,		500, 104],
+	['iPhone 13 Mini',		375,	812,	3,			false,			true,		50, 34, 0, 21,		500, 104], # notch size is a guess
+	['iPhone 13',			390,	844,	3,			false,			true,		47, 34, 0, 21,		506, 108],
 
-	#from iPad Pro (5th gen 11") onwards (2021+)
-	['iPad Mini (7th)',		744,	1133,	2,			true,			],
-	['iPad Air 11" (6th)',	820,	1180,	2,			true,			],
+	['iPad Mini (7th)',		744,	1133,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Pro 13" (7th)',	1032,	1376,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Pro 11" (7th)',	834,	1210,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Air 13" (6th)',	1024,	1366,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	
+	['iPad Air 11" (6th)',	820,	1180,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Pro 13" (6th)',	1024,	1366,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Pro 11" (6th)',	834,	1194,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad (10th)',			820,	1180,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Air (5th)',		820,	1180,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Mini (6th)',		744,	1133,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad (9th)',			810,	1080,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Pro 13" (5th)',	1024,	1366,	2,			false,			false,		24, 20, 0, 0,		0, 0],
+	['iPad Pro 11" (5th)',	834,	1194,	2,			false,			false,		24, 20, 0, 0,		0, 0],
 ]
 
 # when in portrait:
@@ -79,7 +107,7 @@ func _ready() -> void:
 
 	$Toolbar/ColorRect/OptionButton.clear()
 	for i in PRESETS.size():
-		$Toolbar/ColorRect/OptionButton.add_item(PRESETS[i][0], i)
+		$Toolbar/ColorRect/OptionButton.add_item(PRESETS[i][IDX_NAME], i)
 
 	update_all()
 
@@ -115,22 +143,22 @@ func update_island() -> void:
 	
 	dynamic_island.orientation = orientation
 
-	if config[4]:
+	if config[IDX_DYNAMIC_ISLAND]:
 		dynamic_island.show()
 	else:
 		dynamic_island.hide()
 	
 	if orientation == ScreenOrientation.PORTRAIT and big_island:
 
-		dynamic_island.top_border = 11 * config[3]
-		dynamic_island.side_border = 10 * config[3]
-		dynamic_island.island_height = 83 * config[3]
+		dynamic_island.top_border = 11 * config[IDX_SCALE]
+		dynamic_island.side_border = 10 * config[IDX_SCALE]
+		dynamic_island.island_height = 83 * config[IDX_SCALE]
 
 	else:
 		#side_bdr = floor((screen.x - 125) / 2)
-		dynamic_island.top_border = 11 * config[3]
-		dynamic_island.side_border = 134 * config[3]
-		dynamic_island.island_height = 37 * config[3]
+		dynamic_island.top_border = 11 * config[IDX_SCALE]
+		dynamic_island.side_border = 134 * config[IDX_SCALE]
+		dynamic_island.island_height = 37 * config[IDX_SCALE]
 
 	dynamic_island.queue_redraw()
 
@@ -139,30 +167,36 @@ func update_notch() -> void:
 	
 	notch.orientation = orientation
 
-	if config[4]:
-		notch.hide()
-	else:
+	if config[IDX_NOTCH]:
 		notch.show()
+	else:
+		notch.hide()
 
-	notch.notch_w = config[9]
-	notch.notch_h = config[10]
+	notch.notch_w = config[IDX_NOTCH_W]
+	notch.notch_h = config[IDX_NOTCH_H]
 
 	notch.queue_redraw()
 
 func update_safe_areas() -> void:
 	var config = get_config()
 
-	if orientation == ScreenOrientation.PORTRAIT:
-		safe_areas.top = config[5] * config[3]
-		safe_areas.bottom = config[6] * config[3]
+	if config[IDX_DYNAMIC_ISLAND] or config[IDX_NOTCH]:
+		if orientation == ScreenOrientation.PORTRAIT:
+			safe_areas.top = config[IDX_SAFE_PORTRAIT_TOP] * config[IDX_SCALE]
+			safe_areas.bottom = config[IDX_SAFE_PORTRAIT_BTM] * config[IDX_SCALE]
+			safe_areas.left = 0
+			safe_areas.right = 0
+		else:
+			safe_areas.left = config[IDX_SAFE_PORTRAIT_TOP] * config[IDX_SCALE]
+			safe_areas.right = config[IDX_SAFE_PORTRAIT_TOP] * config[IDX_SCALE]
+			safe_areas.top = config[IDX_SAFE_LANDSCAPE_TOP] * config[IDX_SCALE]
+			safe_areas.bottom = config[IDX_SAFE_LANDSCAPE_BTM] * config[IDX_SCALE]
+	else:
+		safe_areas.top = config[IDX_SAFE_PORTRAIT_TOP] * config[IDX_SCALE]
+		safe_areas.bottom = config[IDX_SAFE_PORTRAIT_BTM] * config[IDX_SCALE]
 		safe_areas.left = 0
 		safe_areas.right = 0
-	else:
-		safe_areas.left = config[5] * config[3]
-		safe_areas.right = config[5] * config[3]
-		safe_areas.top = config[7] * config[3]
-		safe_areas.bottom = config[8] * config[3]
-		
+
 	safe_areas.queue_redraw()
 
 func update_dimensions() -> void:
@@ -170,11 +204,11 @@ func update_dimensions() -> void:
 	var window = get_window()
 
 	if orientation == ScreenOrientation.PORTRAIT:
-		window.size = Vector2(config[1], config[2])
+		window.size = Vector2(config[IDX_WIDTH], config[IDX_HEIGHT])
 	else:
-		window.size = Vector2(config[2], config[1])
+		window.size = Vector2(config[IDX_HEIGHT], config[IDX_WIDTH])
 		
-	window.content_scale_factor = 1.0 / config[3]
+	window.content_scale_factor = 1.0 / config[IDX_SCALE]
 
 func _on_option_button_item_selected(_index: int) -> void:
 	update_all()
