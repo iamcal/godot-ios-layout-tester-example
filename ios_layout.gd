@@ -105,9 +105,9 @@ var content_scale = 1
 func _ready() -> void:
 	get_viewport().size_changed.connect(on_resize)	
 
-	$Toolbar/ColorRect/OptionButton.clear()
+	%OptionButton.clear()
 	for i in PRESETS.size():
-		$Toolbar/ColorRect/OptionButton.add_item(PRESETS[i][IDX_NAME], i)
+		%OptionButton.add_item(PRESETS[i][IDX_NAME], i)
 
 	update_all()
 
@@ -115,7 +115,7 @@ func on_resize():
 	pass
 
 func get_config() -> Array:
-	return PRESETS[$Toolbar/ColorRect/OptionButton.get_selected_id()]
+	return PRESETS[%OptionButton.get_selected_id()]
 
 func _on_button_pressed() -> void:
 	big_island = not big_island
@@ -209,6 +209,8 @@ func update_dimensions() -> void:
 		window.size = Vector2(config[IDX_HEIGHT], config[IDX_WIDTH])
 		
 	window.content_scale_factor = 1.0 / config[IDX_SCALE]
+	
+	$Toolbar.theme.default_font_size = 20.0 * config[IDX_SCALE]
 
 func _on_option_button_item_selected(_index: int) -> void:
 	update_all()
