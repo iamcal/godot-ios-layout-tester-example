@@ -8,6 +8,7 @@ enum ScreenOrientation {
 }
 
 @onready var dynamic_island = $DynamicIsland
+@onready var notch = $Notch
 @onready var safe_areas = $SafeAreas
 
 var big_island = false
@@ -30,35 +31,35 @@ var orientation = ScreenOrientation.PORTRAIT
 #
 
 const PRESETS = [
-	# label 				width,	height,	scaling,	dynamic_island	safe zones
+	# label 				width,	height,	scaling,	dynamic_island	safe zones			notch size
 
-	['iPhone 17 Pro Max',	440,	956,	3,			true,			62, 34, 20, 20],
-	['iPhone 17 Pro',		402,	874,	3,			true,			62, 34, 20, 20],
-	['iPhone 17',			402,	874,	3,			true,			62, 34, 20, 20],
+	['iPhone 17 Pro Max',	440,	956,	3,			true,			62, 34, 20, 20,		0, 0],
+	['iPhone 17 Pro',		402,	874,	3,			true,			62, 34, 20, 20,		0, 0],
+	['iPhone 17',			402,	874,	3,			true,			62, 34, 20, 20,		0, 0],
 
-	['iPhone Air',			420,	912,	3,			true,			68, 34, 20, 29],
+	['iPhone Air',			420,	912,	3,			true,			68, 34, 20, 29,		0, 0],
 
-	['iPhone 16 Pro Max', 	440,	956,	3,			true,			62, 34, 0, 21],
-	['iPhone 16 Pro',		402,	874,	3,			true,			62, 34, 0, 21],
-	['iPhone 16 Plus',		430,	932,	3,			true,			59, 34, 0, 21],
-	['iPhone 16',			393,	852,	3,			true,			59, 34, 0, 21],
+	['iPhone 16 Pro Max', 	440,	956,	3,			true,			62, 34, 0, 21,		0, 0],
+	['iPhone 16 Pro',		402,	874,	3,			true,			62, 34, 0, 21,		0, 0],
+	['iPhone 16 Plus',		430,	932,	3,			true,			59, 34, 0, 21,		0, 0],
+	['iPhone 16',			393,	852,	3,			true,			59, 34, 0, 21,		0, 0],
 
-	['iPhone 15 Pro Max',	430,	932,	3,			true,			59, 34, 0, 21],
-	['iPhone 15 Pro',		393,	852,	3,			true,			59, 34, 0, 21],
-	['iPhone 15 Plus',		430,	932,	3,			true,			59, 34, 0, 21],
-	['iPhone 15',			393,	852,	3,			true,			59, 34, 0, 21],
+	['iPhone 15 Pro Max',	430,	932,	3,			true,			59, 34, 0, 21,		0, 0],
+	['iPhone 15 Pro',		393,	852,	3,			true,			59, 34, 0, 21,		0, 0],
+	['iPhone 15 Plus',		430,	932,	3,			true,			59, 34, 0, 21,		0, 0],
+	['iPhone 15',			393,	852,	3,			true,			59, 34, 0, 21,		0, 0],
 
-	['iPhone 14 Pro Max',	430,	932,	3,			true,			59, 34, 0, 21],
-	['iPhone 14 Pro',		393,	852,	3,			true,			59, 34, 0, 21],
-	['iPhone 14 Plus',		428,	926,	3,			false,			47, 34, 0, 21],
-	['iPhone 14',			390,	844,	3,			false,			47, 34, 0, 21],
+	['iPhone 14 Pro Max',	430,	932,	3,			true,			59, 34, 0, 21,		0, 0],
+	['iPhone 14 Pro',		393,	852,	3,			true,			59, 34, 0, 21,		0, 0],
+	['iPhone 14 Plus',		428,	926,	3,			false,			47, 34, 0, 21,		0, 0],
+	['iPhone 14',			390,	844,	3,			false,			47, 34, 0, 21,		0, 0],
 
-	['iPhone SE (3rd)',		375,	667,	2,			false,			],
+	['iPhone SE (3rd)',		375,	667,	2,			false,			47, 34, 0, 21,		500, 104],  # safe zones and notch sizes are a guess
 
-	['iPhone 13 Pro Max',	428,	926,	3,			false,			47, 34, 0, 21],
-	['iPhone 13 Pro',		390,	844,	3,			false,			47, 34, 0, 21],
-	['iPhone 13 Mini',		375,	812,	3,			false,			50, 34, 0, 21],
-	['iPhone 13',			390,	844,	3,			false,			47, 34, 0, 21],
+	['iPhone 13 Pro Max',	428,	926,	3,			false,			47, 34, 0, 21,		496, 103],
+	['iPhone 13 Pro',		390,	844,	3,			false,			47, 34, 0, 21,		500, 104],
+	['iPhone 13 Mini',		375,	812,	3,			false,			50, 34, 0, 21,		500, 104], # notch size is a guess
+	['iPhone 13',			390,	844,	3,			false,			47, 34, 0, 21,		506, 108],
 
 	#from iPad Pro (5th gen 11") onwards (2021+)
 	['iPad Mini (7th)',		744,	1133,	2,			true,			],
@@ -80,9 +81,7 @@ func _ready() -> void:
 	for i in PRESETS.size():
 		$Toolbar/ColorRect/OptionButton.add_item(PRESETS[i][0], i)
 
-	update_dimensions()
-	update_island()
-	update_safe_areas()
+	update_all()
 
 func on_resize():
 	pass
@@ -103,14 +102,23 @@ func _on_orientation_button_pressed() -> void:
 	else:
 		orientation = ScreenOrientation.PORTRAIT
 	
+	update_all()
+
+func update_all() -> void:
 	update_dimensions()
 	update_island()
+	update_notch()
 	update_safe_areas()
 
 func update_island() -> void:
 	var config = get_config()
 	
 	dynamic_island.orientation = orientation
+
+	if config[4]:
+		dynamic_island.show()
+	else:
+		dynamic_island.hide()
 	
 	if orientation == ScreenOrientation.PORTRAIT and big_island:
 
@@ -125,6 +133,21 @@ func update_island() -> void:
 		dynamic_island.island_height = 37 * config[3]
 
 	dynamic_island.queue_redraw()
+
+func update_notch() -> void:
+	var config = get_config()
+	
+	notch.orientation = orientation
+
+	if config[4]:
+		notch.hide()
+	else:
+		notch.show()
+
+	notch.notch_w = config[9]
+	notch.notch_h = config[10]
+
+	notch.queue_redraw()
 
 func update_safe_areas() -> void:
 	var config = get_config()
@@ -154,5 +177,4 @@ func update_dimensions() -> void:
 	window.content_scale_factor = 1.0 / config[3]
 
 func _on_option_button_item_selected(_index: int) -> void:
-	update_dimensions()
-	update_safe_areas()
+	update_all()
