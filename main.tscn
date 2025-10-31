@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlrvh704ma8xy"]
+
+[ext_resource type="PackedScene" uid="uid://dkn116l1ajlok" path="res://ios_layout.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://d05qf64xncpuj" path="res://1200_coke.png" id="2_0xm2m"]
+
+[node name="Main" type="Node2D"]
+
+[node name="1200Coke" type="Sprite2D" parent="."]
+position = Vector2(600, 405)
+texture = ExtResource("2_0xm2m")
+
+[node name="iOSLayout" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="Button" type="Button" parent="."]
+offset_left = 112.0
+offset_top = 124.0
+offset_right = 209.0
+offset_bottom = 204.0
+text = "Button"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 464.0
+offset_top = 185.0
+offset_right = 636.0
+offset_bottom = 208.0
+text = "Text Label"

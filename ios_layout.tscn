@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://dkn116l1ajlok"]
+
+[ext_resource type="Script" uid="uid://dd08fr65mtloq" path="res://ios_layout.gd" id="1_gf5ms"]
+[ext_resource type="Script" uid="uid://6eym1cftsqef" path="res://dynamic_island.gd" id="2_id1jk"]
+[ext_resource type="Script" uid="uid://bag7s18ulogr4" path="res://screen_corners.gd" id="3_d6hrt"]
+[ext_resource type="Shader" uid="uid://cpedwpirdu2ms" path="res://invert.gdshader" id="3_ktu6w"]
+[ext_resource type="Script" uid="uid://cyyfjnjke3tfg" path="res://toolbar.gd" id="4_o5vjt"]
+[ext_resource type="Script" uid="uid://ijvafy10e6mq" path="res://safe_areas.gd" id="6_gtsj3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ktu6w"]
+shader = ExtResource("3_ktu6w")
+
+[node name="iOSLayout" type="CanvasLayer"]
+script = ExtResource("1_gf5ms")
+
+[node name="SafeAreas" type="Node2D" parent="."]
+script = ExtResource("6_gtsj3")
+
+[node name="DynamicIsland" type="Node2D" parent="."]
+script = ExtResource("2_id1jk")
+
+[node name="ScreenCorners" type="Node2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_ktu6w")
+script = ExtResource("3_d6hrt")
+
+[node name="Toolbar" type="Node2D" parent="."]
+script = ExtResource("4_o5vjt")
+
+[node name="ColorRect" type="ColorRect" parent="Toolbar"]
+offset_left = 35.0
+offset_top = 494.0
+offset_right = 548.0
+offset_bottom = 585.0
+color = Color(1, 0.827451, 0.8, 1)
+
+[node name="IslandButton" type="Button" parent="Toolbar/ColorRect"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 28.0
+offset_right = 56.0
+offset_bottom = 61.0
+text = "Island"
+
+[node name="OptionButton" type="OptionButton" parent="Toolbar/ColorRect"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 31.0
+offset_right = 208.0
+offset_bottom = 62.0
+item_count = 1
+popup/item_0/text = "iPhone 16"
+popup/item_0/id = 0
+
+[node name="OrientationButton" type="Button" parent="Toolbar/ColorRect"]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 28.0
+offset_right = 337.0
+offset_bottom = 61.0
+text = "Orientation"
+
+[connection signal="pressed" from="Toolbar/ColorRect/IslandButton" to="." method="_on_button_pressed"]
+[connection signal="item_selected" from="Toolbar/ColorRect/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="pressed" from="Toolbar/ColorRect/OrientationButton" to="." method="_on_orientation_button_pressed"]
