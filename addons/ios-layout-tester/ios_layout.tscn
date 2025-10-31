@@ -1,12 +1,12 @@
 [gd_scene load_steps=9 format=3 uid="uid://dkn116l1ajlok"]
 
-[ext_resource type="Script" uid="uid://dd08fr65mtloq" path="res://ios_layout.gd" id="1_gf5ms"]
-[ext_resource type="Script" uid="uid://6eym1cftsqef" path="res://dynamic_island.gd" id="2_id1jk"]
-[ext_resource type="Script" uid="uid://bag7s18ulogr4" path="res://screen_corners.gd" id="3_d6hrt"]
-[ext_resource type="Shader" uid="uid://cpedwpirdu2ms" path="res://invert.gdshader" id="3_ktu6w"]
-[ext_resource type="Script" uid="uid://dvn02o7tcm8m1" path="res://notch.gd" id="4_jqt58"]
-[ext_resource type="Script" uid="uid://ijvafy10e6mq" path="res://safe_areas.gd" id="6_gtsj3"]
-[ext_resource type="Theme" uid="uid://dnpwp161ikd7b" path="res://ios_layout.tres" id="8_717vi"]
+[ext_resource type="Script" uid="uid://dd08fr65mtloq" path="res://addons/ios-layout-tester/ios_layout.gd" id="1_gf5ms"]
+[ext_resource type="Script" uid="uid://6eym1cftsqef" path="res://addons/ios-layout-tester/dynamic_island.gd" id="2_id1jk"]
+[ext_resource type="Script" uid="uid://bag7s18ulogr4" path="res://addons/ios-layout-tester/screen_corners.gd" id="3_d6hrt"]
+[ext_resource type="Shader" uid="uid://cpedwpirdu2ms" path="res://addons/ios-layout-tester/invert.gdshader" id="3_ktu6w"]
+[ext_resource type="Script" uid="uid://dvn02o7tcm8m1" path="res://addons/ios-layout-tester/notch.gd" id="4_jqt58"]
+[ext_resource type="Script" uid="uid://ijvafy10e6mq" path="res://addons/ios-layout-tester/safe_areas.gd" id="6_gtsj3"]
+[ext_resource type="Theme" uid="uid://dnpwp161ikd7b" path="res://addons/ios-layout-tester/ios_layout.tres" id="8_717vi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ktu6w"]
 shader = ExtResource("3_ktu6w")

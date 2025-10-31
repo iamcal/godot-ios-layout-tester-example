@@ -19,6 +19,7 @@ func _draw():
 	if orientation == IosLayout.ScreenOrientation.PORTRAIT:
 		var padding = (screen.x - notch_w) / 2
 		draw_rect(Rect2(padding, 0, screen.x - (padding + padding), notch_h), color)
+		#draw_circle(Vector2(padding+5, 5), 4, Color(0,0,0,0))
 	else:
 		var x = 0
 		var padding = (screen.y - notch_w) / 2

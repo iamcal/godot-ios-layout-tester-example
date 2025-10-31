@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dlrvh704ma8xy"]
 
-[ext_resource type="PackedScene" uid="uid://dkn116l1ajlok" path="res://ios_layout.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dkn116l1ajlok" path="res://addons/ios-layout-tester/ios_layout.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://d05qf64xncpuj" path="res://1200_coke.png" id="2_0xm2m"]
 
 [node name="Main" type="Node2D"]
