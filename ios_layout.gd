@@ -210,7 +210,17 @@ func update_dimensions() -> void:
 		
 	window.content_scale_factor = 1.0 / config[IDX_SCALE]
 	
-	$Toolbar.theme.default_font_size = 20.0 * config[IDX_SCALE]
+	$Toolbar.theme.default_font_size = 16.0 * config[IDX_SCALE]
+	$Toolbar.theme.set('HBoxContainer/constants/separation', 10.0 * config[IDX_SCALE])
+	$Toolbar.theme.get('PanelContainer/styles/panel').set('border_width_left', 10.0 * config[IDX_SCALE])
+	$Toolbar.theme.get('PanelContainer/styles/panel').set('border_width_right', 10.0 * config[IDX_SCALE])
+	$Toolbar.theme.get('PanelContainer/styles/panel').set('border_width_top', 10.0 * config[IDX_SCALE])
+	$Toolbar.theme.get('PanelContainer/styles/panel').set('border_width_bottom', 10.0 * config[IDX_SCALE])
+	$Toolbar.theme.get('PanelContainer/styles/panel').set('content_margin_left', 20.0 * config[IDX_SCALE])
+	$Toolbar.theme.get('PanelContainer/styles/panel').set('content_margin_right', 20.0 * config[IDX_SCALE])
+	$Toolbar.theme.get('PanelContainer/styles/panel').set('content_margin_top', 20.0 * config[IDX_SCALE])
+	$Toolbar.theme.get('PanelContainer/styles/panel').set('content_margin_bottom', 20.0 * config[IDX_SCALE])
+	
 
 func _on_option_button_item_selected(_index: int) -> void:
 	update_all()
